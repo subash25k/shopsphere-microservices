@@ -9,7 +9,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Orchestrated-2496ED.svg)](https://www.docker.com/)
 
 > **Author:** Subash Peramanayham Konar  
-> **Repository:** [https://github.com/subashkonar05-lab/shopsphere-microservices](https://github.com/subashkonar05-lab/shopsphere-microservices)  
+> **Repository:** [https://github.com/subash25k/shopsphere-microservices](https://github.com/subash25k/shopsphere-microservices)  
 > **Project Type:** Production-Grade Microservices Architecture Showcase & Placement Portfolio
 
 ---
