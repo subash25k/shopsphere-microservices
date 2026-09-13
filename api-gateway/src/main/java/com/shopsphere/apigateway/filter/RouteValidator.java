@@ -15,15 +15,21 @@ public class RouteValidator {
             "/eureka",
             "/actuator",
             "/v3/api-docs",
-            "/swagger-ui"
+            "/swagger-ui",
+            "/notifications",
+            "/favicon.ico",
+            "/index.html"
     );
 
     public Predicate<ServerHttpRequest> isSecured =
             request -> {
                 String path = request.getURI().getPath();
-                // Allow GET requests on /products and /categories without authentication for public browsing
+                if (path.equals("/") || path.endsWith(".html") || path.endsWith(".css") || path.endsWith(".js") || path.endsWith(".ico") || path.endsWith(".png")) {
+                    return false;
+                }
+                // Allow GET requests on /products, /categories, and /notifications without authentication
                 if (request.getMethod().name().equalsIgnoreCase("GET") &&
-                        (path.startsWith("/products") || path.startsWith("/categories"))) {
+                        (path.startsWith("/products") || path.startsWith("/categories") || path.startsWith("/notifications"))) {
                     return false;
                 }
                 return OPEN_API_ENDPOINTS.stream().noneMatch(path::startsWith);
