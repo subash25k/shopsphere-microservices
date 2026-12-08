@@ -189,23 +189,3 @@ Pre-seeded into the database upon startup:
 
 ---
 
-## 💬 Interview & Resume Talking Points
-
-### 1. Why Database-per-Service?
-> In monolithic architectures, multiple domains query shared tables, creating tight coupling and database-level locks. With the Database-per-Service pattern, `Order Service` owns order tables and `Inventory Service` owns stock tables. Changes to schema, scaling needs, or even switching database technologies can happen independently without breaking other teams.
-
-### 2. Why Synchronous REST for Inventory and Asynchronous Kafka for Events?
-> **Dual-Model Strategy:**
-> - **Synchronous (REST via OpenFeign):** When placing an order, we cannot afford to guess if stock exists. The inventory reservation must be synchronous and immediate to prevent overselling.
-> - **Asynchronous (Apache Kafka):** Once payment succeeds, downstream side-effects (dispatching emails, decrementing analytics counters, notification logging) do not need to block the customer's checkout HTTP response. Kafka provides decoupling, high throughput, and guaranteed delivery.
-
-### 3. How is Fault Tolerance Handled (Resilience4j)?
-> If `Inventory Service` experiences latency spikes or crashes, the `Order Service`'s Resilience4j circuit breaker trips after crossing the 50% failure rate threshold. Instead of hanging threads and exhausting connection pools, it invokes `InventoryClientFallback`, returning a structured degradation message and safeguarding system availability.
-
-### 4. Resume Bullet:
-> *Architected and built a microservices-based e-commerce platform using Java 17, Spring Boot 3, Spring Cloud Gateway, Eureka, OpenFeign, Apache Kafka, PostgreSQL, Redis, and Docker. Implemented JWT edge authentication, sync stock reservation with Resilience4j circuit breakers, and event-driven async notification choreographies.*
-
----
-
-## 📄 License
-This project is open-source and available under the [MIT License](LICENSE).
